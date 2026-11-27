@@ -47,9 +47,7 @@ app.get("/janken", (req, res) => {
   if( num==1 ) cpu = 'グー';
   else if( num==2 ) cpu = 'チョキ';
   else cpu = 'パー';
-  // ここに勝敗の判定を入れる
-  // 以下の数行は人間の勝ちの場合の処理なので，
-  // 判定に沿ってあいこと負けの処理を追加する
+
   judgement = '勝ち';
   win += 1;
   total += 1;
@@ -69,7 +67,6 @@ app.get("/janken2", (req, res) => {
   let win = Number(req.query.win || 0);
   let total = Number(req.query.total || 0);
 
-  // 最初の画面からアクセスした場合
   if (!hand) {
     return res.redirect("/public/janken2.html");
   }
@@ -83,7 +80,6 @@ app.get("/janken2", (req, res) => {
   else if (num == 2) cpu = "チョキ";
   else cpu = "パー";
 
-  // 勝敗判定
   if (hand == cpu) {
     judgement = "あいこ";
   }
@@ -112,5 +108,59 @@ app.get("/janken2", (req, res) => {
   res.render("janken2", display);
 });
 
+let station = [
+  { id: 1, code: "JE01", name: "東京駅" },
+  { id: 2, code: "JE07", name: "舞浜駅" },
+  { id: 3, code: "JE12", name: "新習志野駅" },
+  { id: 4, code: "JE13", name: "幕張豊砂駅" },
+  { id: 5, code: "JE14", name: "海浜幕張駅" },
+  { id: 6, code: "JE05", name: "新浦安駅" }
+];
+
+app.get("/keiyo", (req, res) => {
+  res.render("db2", { data: station });
+});
+
+app.get("/keiyo_add", (req, res) => {
+  const id = Number(req.query.id);
+  const code = req.query.code;
+  const name = req.query.name;
+
+  if (req.query.id === undefined) {
+    return res.redirect("/public/keiyo_add.html");
+  }
+
+  station.push({ id: id, code: code, name: name });
+
+  res.render("db2", { data: station });
+});
+
+let games = [
+  { id: 1, title: "ゼルダの伝説 ティアーズ オブ ザ キングダム", genre: "アクションアドベンチャー", platform: "Nintendo Switch" },
+  { id: 2, title: "Minecraft", genre: "サンドボックス", platform: "PC" },
+  { id: 3, title: "スプラトゥーン3", genre: "アクションシューティング", platform: "Nintendo Switch" },
+  { id: 4, title: "Apex Legends", genre: "バトルロイヤル", platform: "PC" }
+];
+
+app.get("/games", (req, res) => {
+  res.render("games", { data: games });
+});
+
+app.get("/games_add", (req, res) => {
+  if (req.query.id === undefined) {
+    return res.redirect("/public/games_add.html");
+  }
+
+  const newdata = {
+    id: Number(req.query.id),
+    title: req.query.title,
+    genre: req.query.genre,
+    platform: req.query.platform
+  };
+
+  games.push(newdata);
+
+  res.render("games", { data: games });
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
