@@ -157,6 +157,26 @@ app.get("/keiyo2/:number", (req, res) => {
   res.render('keiyo2_detail', {data: detail} );
 });
 
+// 京葉線の駅データを追加する
+app.get("/keiyo2_add", (req, res) => {
+  if (req.query.id === undefined) {
+    return res.redirect("/public/keiyo2_add.html");
+  }
+
+  const newdata = {
+    id: Number(req.query.id),
+    code: req.query.code,
+    name: req.query.name,
+    change: req.query.change,
+    passengers: Number(req.query.passengers),
+    distance: Number(req.query.distance)
+  };
+
+  station2.push(newdata);
+
+  res.redirect("/keiyo2");
+});
+
 let games = [
   { id: 1, title: "ゼルダの伝説 ティアーズ オブ ザ キングダム", genre: "アクションアドベンチャー", platform: "Nintendo Switch" },
   { id: 2, title: "Minecraft", genre: "サンドボックス", platform: "PC" },
