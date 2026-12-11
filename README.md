@@ -1,8 +1,3 @@
-# Webプログラミング 第7回～第9回 課題 README
-
-このREADMEでは，第7回・第8回・第9回で追加・変更した内容と，GitHubへの登録方法をまとめる．
-第7回・第8回のファイルは，それぞれの課題で作成したものを現在のプロジェクトに残した状態で，第9回の変更を追加する．
-
 ---
 
 ## 第7回：フォームを利用したじゃんけん機能
@@ -92,21 +87,4 @@
 
 ---
 
-## GitHubへの登録
 
-第7回から第9回までの変更をまとめて登録する場合は，プロジェクトのルートディレクトリで次のコマンドを実行する．
-
-```bash
-git status
-git add app5.js \
-  public/janken2.html views/janken2.ejs \
-  public/keiyo_add.html views/db2.ejs \
-  public/games_add.html views/games.ejs \
-  public/keiyo2_add.html views/keiyo2.ejs views/keiyo2_detail.ejs \
-  specification.md README.md
-git commit -m "Complete web programming assignments 7 to 9"
-git push origin main
-```
-
-※ `git add` の対象ファイルがプロジェクト内に存在することを確認してから実行する．すでにコミット済みのファイルが含まれていても問題ない．ブランチ名が `main` 以外の場合は，実際に使用しているブランチ名に合わせる．
-※ GitHubへのpush自体は，このREADME作成時点では実行していない．
