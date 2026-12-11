@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <title>駅を追加する</title>
+    <meta charset="UTF-8">
+    <title>京葉線データ追加</title>
 </head>
 <body>
-  <h1>駅を追加する</h1>
-  <form action="/keiyo_add" method="get">
-    <p><label for="id">ID</label>
-      <input type="number" name="id" id="id" required></p>
-    <p><label for="code">Code</label>
-      <input type="text" name="code" id="code" required></p>
-    <p><label for="name">駅名</label>
-      <input type="text" name="name" id="name" required></p>
-    <input type="submit" value="登録">
-  </form>
-  <p><a href="/keiyo">駅一覧を見る</a></p>
+    <h2>京葉線データ追加</h2>
+    <form action="/keiyo_add" method="GET">
+        <p>
+            <label for="id">ID：</label>
+            <input type="number" id="id" name="id" required>
+        </p>
+        <p>
+            <label for="code">駅コード：</label>
+            <input type="text" id="code" name="code" required>
+        </p>
+        <p>
+            <label for="name">駅名：</label>
+            <input type="text" id="name" name="name" required>
+        </p>
+        <input type="submit" value="追加">
+    </form>
+    <a href="/keiyo">一覧に戻る</a>
 </body>
 </html>
