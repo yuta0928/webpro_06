@@ -2,7 +2,7 @@
 
 - 学生番号：24G1072
 - 氏名：澁谷祐汰
-- ソースコード：［GitHubリポジトリのURLを記入］
+- ソースコード：［https://github.com/yuta0928/webpro_06/tree/main/report］
 
 # 1. 利用者向け仕様書
 
