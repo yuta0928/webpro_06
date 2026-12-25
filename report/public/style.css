@@ -1,0 +1,9 @@
+body {font-family: sans-serif; max-width: 760px; margin: 2em auto; padding: 0 1em; line-height: 1.6;}
+button, input {font: inherit; padding: .35em .7em; margin: .25em;}
+label {display: block; margin: .6em 0;}
+#error {color: #a00;}
+
+nav { margin-bottom: 1em; }
+a { color: #1659a0; }
+main li { margin: .7em 0; }
+
